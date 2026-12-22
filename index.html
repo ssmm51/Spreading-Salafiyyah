@@ -163,9 +163,8 @@ const info=!(currentTool&&['প্রশংসাপত্র','প্রত্�
 .filter(x=>x[1]).map(x=>`<tr><th style="text-align:left">${x[0]}</th><td style="text-align:left">${esc(x[1])}</td></tr>`).join('');
 if(currentTool&&currentTool[0].includes('সনদপত্র'))return `<div dir="${currentDir}" style="border:4px double #0b7a43;padding:28px;text-align:center">
 <h1>${esc($('institution').value||'প্রতিষ্ঠানের নাম')}</h1><p class="muted">${esc($('address').value)}</p>
-<div style="width:82px;height:82px;border:2px solid #0b7a43;border-radius:50%;margin:10px auto;display:grid;place-items:center;color:#0b7a43;font-weight:800">লোগো</div>
 <h2 style="letter-spacing:2px">সনদপত্র / সার্টিফিকেট</h2>${body}<br><br>
-<div style="display:flex;justify-content:space-between"><span>সিল</span><span>প্রধান শিক্ষক / অধ্যক্ষের স্বাক্ষর</span></div></div>`;
+<div style="display:flex;justify-content:space-between"><span>সেক্রেটারি</span><span>অধ্যক্ষের স্বাক্ষর</span></div></div>`;
 if(currentTool&&(currentTool[0].includes('প্রশ্নপত্র')||currentTool[0]==='MCQ প্রশ্নপত্র'))return `<div dir="${currentDir}">
 <h1 style="text-align:center;font-size:34px;margin:0">${esc($('institution').value||'প্রতিষ্ঠানের নাম')}</h1><p style="text-align:center;font-size:14px;color:#555;margin:4px 0">${esc($('address').value)}</p>
 <h2 style="text-align:center">${esc($('examName').value||currentTool[0])}</h2>
