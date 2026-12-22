@@ -148,7 +148,7 @@ const cert=currentTool[0].includes('সনদপত্র'),plain=currentTool[0]
 const needsStudent=false;
 const needsExam=['রুটিন','আসন বিন্যাস','প্রশ্নপত্র','MCQ','OMR','মার্কশিট','ফলাফল'].some(x=>currentTool[0].includes(x));
 $('studentRow').style.display=needsStudent?'flex':'none';$('rollRow').style.display=needsStudent?'flex':'none';
-$('addressRow').style.display='block';$('examRow').style.display=needsExam?'flex':'none';$('omrRow').style.display=currentTool[0]==='OMR শিট'?'block':'none';$('certRow').style.display=['সনদপত্র','প্রশংসাপত্র','প্রত্যয়নপত্র'].includes(currentTool[0])?'block':'none';$('fileRow').style.display=plain?'none':'block';
+$('addressRow').style.display='block';$('examRow').style.display=needsExam?'flex':'none';$('omrRow').style.display=currentTool[0]==='OMR শিট'?'block':'none';$('certRow').style.display=['সনদপত্র','প্রশংসাপত্র','প্রত্যয়নপত্র'].includes(currentTool[0])?'block':'none';$('fileRow').style.display=plain?'none':'block';$('addQ').style.display=(currentTool[0].includes('প্রশ্নপত্র')||currentTool[0].includes('MCQ'))?'inline-block':'none';
 if(!$('docDate').value)$('docDate').value=new Date().toISOString().slice(0,10);updatePreview();showPage('editor')}
 function tableFromLines(lines){if(!lines.length)return'';
 return '<table>'+lines.map((l,i)=>'<tr>'+l.split('|').map(c=>`<${i?'td':'th'}>${esc(c.trim())}</${i?'td':'th'}>`).join('')+'</tr>').join('')+'</table>'}
