@@ -235,7 +235,7 @@ if(window.matchMedia('(display-mode: standalone)').matches)b.style.display='none
 
 <script>
 let wizStep=2,pickedLang=['বাংলা','ltr'];
-function pickLang(lang,dir,btn){pickedLang=[lang,dir];document.querySelectorAll('#langModal .langPick').forEach(b=>b.style.outline='');if(btn)btn.style.outline='4px solid #0b7a43'}
+function pickLang(lang,dir,btn){pickedLang=[lang,dir];document.querySelectorAll('#langModal .langPick').forEach(b=>{b.style.outline='';b.style.background='';b.style.color='';b.style.fontWeight='';if(!b.dataset.label)b.dataset.label=b.textContent;b.textContent=b.dataset.label});if(btn){btn.style.outline='4px solid #064e2b';btn.style.background='#0b7a43';btn.style.color='#fff';btn.style.fontWeight='800';btn.textContent='✓ '+btn.dataset.label}}
 function langNext(){chooseLang(pickedLang[0],pickedLang[1])}
 function showStep(n){wizStep=Math.max(2,Math.min(5,n));document.querySelectorAll('.wiz-step').forEach(s=>s.style.display=(+s.dataset.step===wizStep?'block':'none'));
 const ind=document.getElementById('stepInd');if(ind)ind.textContent='ধাপ '+wizStep+' / ৫';
