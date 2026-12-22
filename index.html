@@ -58,7 +58,7 @@ textarea{min-height:190px;font-size:18px;font-weight:700}.btn{background:#0b7a43
 <div id="omrRow"><div class="row"><div style="flex:1"><label>রেজিস্ট্রেশন নম্বর</label><input id="regNo" oninput="updatePreview()"></div>
 <div style="flex:1"><label>বিষয় কোড</label><input id="subjectCode" oninput="updatePreview()"></div>
 <div style="flex:1"><label>সেট কোড</label><input id="setCode" oninput="updatePreview()"></div></div><label>OMR শিটে কয়টা প্রশ্ন নিবেন</label><select id="omrCount" onchange="updatePreview()"><option value="20">২০টা</option><option value="50" selected>৫০টা</option><option value="100">১০০টা</option></select></div>
-<div id="certRow"><label>কোন বিষয়ে সনদ নিবেন</label><select id="certSubject" onchange="updatePreview()"><option>হিফজুল কুরআন</option><option>দাওরায়ে হাদিস</option><option>অষ্টম শ্রেণি</option><option>দশম শ্রেণি</option><option>দাখিল</option><option>আলিম / ইন্টার</option><option>ফাজিল</option><option>কামিল</option></select></div>
+<div id="certRow"><label>কোন বিষয়ে সনদ নিবেন</label><select id="certSubject" onchange="updatePreview()"><option>হিফজুল কুরআন</option><option>দাওরায়ে হাদিস</option><option>অষ্টম শ্রেণি</option><option>দশম শ্রেণি</option><option>দাখিল</option><option>আলিম / ইন্টার</option><option>ফাজিল</option><option>কামিল</option></select><label>বর্ডারের ডিজাইন</label><select id="certDesign" onchange="updatePreview()"><option value="6px double #0b7a43">সবুজ ডাবল</option><option value="8px double #b8860b">সোনালী ডাবল</option><option value="10px solid #064e2b">গাঢ় সবুজ মোটা</option><option value="6px ridge #1565c0">নীল নকশা</option><option value="custom">নিজের কালার</option></select><label>নিজের কালার বেছে নিন</label><input type="color" id="certColor" value="#0b7a43" oninput="updatePreview()"></div>
 <div id="fileRow"><label>ছবি / লোগো / সিল / স্বাক্ষর / PDF</label><input type="file" accept="image/*,.pdf"></div>
 <label id="extraLabel">বিস্তারিত লেখা</label><textarea id="content" oninput="updatePreview()"></textarea>
 <p class="muted" id="extraHint"></p><button class="btn btn2 no-print" id="addQ" onclick="addQuestion()">＋ প্রশ্ন যোগ করুন</button>
@@ -161,10 +161,10 @@ else if(lines.some(l=>l.includes('|')))body=tableFromLines(lines);
 else body=lines.map(l=>`<p style="text-align:${currentDir==='rtl'?'right':'left'}">${esc(l)}</p>`).join('');
 const info=!(currentTool&&['প্রশংসাপত্র','প্রত্যয়নপত্র','মার্কশিট'].some(x=>currentTool[0].includes(x)))?[]:[['রোল',$('roll').value],['শ্রেণি',$('className').value],['তারিখ',$('docDate').value]]
 .filter(x=>x[1]).map(x=>`<tr><th style="text-align:left">${x[0]}</th><td style="text-align:left">${esc(x[1])}</td></tr>`).join('');
-if(currentTool&&currentTool[0].includes('সনদপত্র'))return `<div dir="${currentDir}" style="border:4px double #0b7a43;padding:28px;text-align:center">
+if(currentTool&&['সনদপত্র','প্রশংসাপত্র','প্রত্যয়নপত্র'].includes(currentTool[0])){const _bd=($('certDesign')&&$('certDesign').value==='custom')?'8px double '+$('certColor').value:(($('certDesign')&&$('certDesign').value)||'6px double #0b7a43');return `<div dir="${currentDir}" style="border:${_bd};padding:28px;text-align:center">
 <h1>${esc($('institution').value||'প্রতিষ্ঠানের নাম')}</h1><p class="muted">${esc($('address').value)}</p>
-<h2 style="letter-spacing:2px">সনদপত্র / সার্টিফিকেট</h2>${body}<br><br>
-<div style="display:flex;justify-content:space-between"><span>সেক্রেটারি</span><span>অধ্যক্ষ</span></div></div>`;
+<h2 style="letter-spacing:2px">${esc(currentTool[0])}</h2>${body}<br><br>
+<div style="display:flex;justify-content:space-between"><span>সেক্রেটারি</span><span>অধ্যক্ষ</span></div></div>`}
 if(currentTool&&(currentTool[0].includes('প্রশ্নপত্র')||currentTool[0]==='MCQ প্রশ্নপত্র'))return `<div dir="${currentDir}">
 <h1 style="text-align:center;font-size:34px;margin:0">${esc($('institution').value||'প্রতিষ্ঠানের নাম')}</h1><p style="text-align:center;font-size:14px;color:#555;margin:4px 0">${esc($('address').value)}</p>
 <h2 style="text-align:center">${esc($('examName').value||currentTool[0])}</h2>
