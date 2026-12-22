@@ -32,10 +32,6 @@ textarea{min-height:190px;font-size:18px;font-weight:700}.btn{background:#0b7a43
 <p><button class="btn" onclick="showPage('new')">নতুন ডকুমেন্টস</button> <button class="btn btn2" onclick="showPage('print')">আমার ফাইল</button></p>
 </div>
 <div class="card"><h3>ক্যালেন্ডার</h3><p id="calEn"></p><p id="calBn"></p><p id="calHijri"></p></div>
-<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px"><div class="card" style="text-align:center"><div style="width:72px;height:72px;margin:0 auto 8px;border-radius:50%;background:#4527a0;color:#fff;display:grid;place-items:center;font-size:34px">▦</div><h3>মোট কাজ</h3><b id="statDocs">0</b></div>
-<div class="card" style="text-align:center"><div style="width:72px;height:72px;margin:0 auto 8px;border-radius:50%;background:#0b7a43;color:#fff;display:grid;place-items:center;font-size:34px">📄</div><h3>আজকের কাজ</h3><div id="todayDocs"></div></div>
-<div class="card" style="text-align:center"><div style="width:72px;height:72px;margin:0 auto 8px;border-radius:50%;background:#1565c0;color:#fff;display:grid;place-items:center;font-size:34px">🕘</div><h3>শেষে খোলা কাজ</h3><div id="recentDocs"></div></div>
-<div class="card" style="text-align:center"><div style="width:72px;height:72px;margin:0 auto 8px;border-radius:50%;background:#ef6c00;color:#fff;display:grid;place-items:center;font-size:34px">★</div><h3>প্রিয় কাজ</h3><div id="favDocs"></div></div></div>
 </section>
 
 <section id="new" class="page"><h2>+ New</h2>
@@ -132,7 +128,7 @@ const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>"]/g,c
 function docs(){return JSON.parse(localStorage.getItem('examDocs')||'[]')}
 function setDocs(d){localStorage.setItem('examDocs',JSON.stringify(d));renderDocs()}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);renderDocs()}
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);renderDocs();const _nav=document.querySelector('nav');if(_nav)_nav.style.display=(id==='editor'?'none':'grid');const _ib=document.getElementById('installAppBtn');if(_ib)_ib.style.display=(id==='menu'&&!window.matchMedia('(display-mode: standalone)').matches?'block':'none');document.body.style.paddingBottom=(id==='editor'?'20px':'170px')}
 let currentGroup=null;
 function renderTools(){const q=($('toolSearch').value||'').trim();const list=currentGroup?currentGroup[3]:tools;
 $('tools').innerHTML=(currentGroup?`<button class="tool" onclick="currentGroup=null;renderTools()"><span class="ic" style="background:#37474f">←</span>ফিরে যান</button>`:'')+list.map((t,i)=>({t,i})).filter(x=>!q||x.t[0].includes(q)).map(x=>
@@ -188,9 +184,9 @@ function deleteDoc(id){if(confirm('এই কাগজ মুছে ফেলব
 function docHtml(list){return list.length?list.map(d=>`<div class="doc"><b>${esc(d.title)}</b><br><span class="muted">${new Date(d.date).toLocaleString('bn-BD')} · ${esc(d.lang)}</span><br>
 <button class="btn btn2" onclick="printDoc(${d.id})">Print / PDF</button><button class="btn btnDanger" onclick="deleteDoc(${d.id})">মুছুন</button></div>`).join(''):'<span class="muted">কোনো কাগজ নেই</span>'}
 function renderDocs(){const d=docs(),today=new Date().toDateString();
-$('statDocs').textContent=d.length;if($('statToday'))$('statToday').textContent=d.filter(x=>new Date(x.date).toDateString()===today).length;if($('statFav'))$('statFav').textContent=d.filter(x=>x.fav).length;
-$('todayDocs').innerHTML=docHtml(d.filter(x=>new Date(x.date).toDateString()===today));
-$('recentDocs').innerHTML=docHtml(d.slice(0,5));$('favDocs').innerHTML=docHtml(d.filter(x=>x.fav));$('printList').innerHTML=docHtml(d)}
+if($('statDocs'))$('statDocs').textContent=d.length;if($('statToday'))$('statToday').textContent=d.filter(x=>new Date(x.date).toDateString()===today).length;if($('statFav'))$('statFav').textContent=d.filter(x=>x.fav).length;
+if($('todayDocs'))$('todayDocs').innerHTML=docHtml(d.filter(x=>new Date(x.date).toDateString()===today));
+if($('recentDocs'))$('recentDocs').innerHTML=docHtml(d.slice(0,5));if($('favDocs'))$('favDocs').innerHTML=docHtml(d.filter(x=>x.fav));$('printList').innerHTML=docHtml(d)}
 function openProfile(){const p=JSON.parse(localStorage.getItem('examProfile')||'{}');
 $('pName').value=p.name||'';$('pOptional').value=p.optional||'';$('pGmail').value=p.gmail||'';$('pDob').value=p.dob||'';$('pBlood').value=p.blood||'';$('profileModal').classList.add('open')}
 function saveProfile(){if(!$('pName').value||!$('pGmail').value||!$('pDob').value||!$('pPass').value){alert('বাধ্যতামূলক ঘরগুলো পূরণ করুন');return}
