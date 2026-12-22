@@ -12,6 +12,12 @@
   "dir": "ltr",
   "icons": [
     {
+      "src": "https://cdn5.telesco.pe/file/CLeUZCWgs31V5TYxozVTs5wHj2QNqLG83CdqHJtEgr-8vgF1pqp_KwRTyURNjcvJW02kmIQjZtn855w98Oa4Tvb4w3wPCsIbtR_y0M3daNRMnL974JnZVmrXhO2io13lsdrWYu6_rMcFCnCfk6gO1xQmc-fFH51RWD7pUxkgoGm8Bh_5G1H_kDt0B3c0N6sWHNH7PMfBYnOG0zvWjk09Oci4_jhaNJudxoe085f3yZjSZrrH1BiUykcv-z1Ep6b4qykFlzu1WwI4y-3Ms4Rpxo8LoTR1EiqthR0iYCYPO8EiJs-Jmp6lbwUpUv8u31FhS1W55oUXe5j8TrDOhxedCA.jpg",
+      "sizes": "320x320",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
       "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",

@@ -224,12 +224,12 @@ try{const h=new Intl.DateTimeFormat('en-u-ca-islamic',{day:'numeric',month:'long
 $('uiLang').value=localStorage.getItem('examUiLang')||'bn';setUiLang($('uiLang').value);
 loadProfile();
 </script>
-<button id="installAppBtn" style="display:none;position:fixed;right:14px;bottom:150px;z-index:9999;background:#0b6b3a;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-size:17px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.3)">⬇ অ্যাপ ইনস্টল করুন</button>
+<button id="installAppBtn" style="display:block;position:fixed;right:14px;bottom:150px;z-index:9999;background:#0b6b3a;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-size:17px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.3)">⬇ অ্যাপ ইনস্টল করুন</button>
 <script>
 (function(){let p=null;const b=document.getElementById('installAppBtn');
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e;b.style.display='block'});
-b.addEventListener('click',async()=>{if(!p)return;p.prompt();await p.userChoice;p=null;b.style.display='none'});
+b.addEventListener('click',async()=>{if(p){p.prompt();await p.userChoice;p=null;b.style.display='none'}else{alert('Chrome-এর উপরের তিনটা ডটে চাপ দিন, তারপর Install app অথবা Add to Home screen বেছে নিন।')}});
 window.addEventListener('appinstalled',()=>{b.style.display='none'});
 if(window.matchMedia('(display-mode: standalone)').matches)b.style.display='none';
 })();
