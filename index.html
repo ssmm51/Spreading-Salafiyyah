@@ -62,7 +62,7 @@ textarea{min-height:190px;font-size:18px;font-weight:700}.btn{background:#0b7a43
 <div id="fileRow"><label>ছবি / লোগো / সিল / স্বাক্ষর / PDF</label><input type="file" accept="image/*,.pdf"></div>
 <label id="extraLabel">বিস্তারিত লেখা</label><textarea id="content" oninput="updatePreview()"></textarea>
 <p class="muted" id="extraHint"></p><button class="btn btn2 no-print" id="addQ" onclick="addQuestion()">＋ প্রশ্ন যোগ করুন</button>
-<div class="row"><div style="flex:1"><label>পেজের সাইজ</label><select id="pageSize" onchange="updatePreview()"><option>A4</option><option>A5</option><option>A3</option><option>A2</option><option>A1</option><option>Letter</option><option>Legal</option></select></div>
+<div class="row"><div style="flex:1"><label>পেজের সাইজ</label><select id="pageSize" onchange="updatePreview()"><option>A4</option><option value="A4 landscape">সার্টিফিকেট আয়তক্ষেত্র</option><option>A5</option><option>A3</option><option>A2</option><option>A1</option><option>Letter</option><option>Legal</option></select></div>
 <div style="flex:1"><label>কয় পেজ নিবেন</label><input id="pageCount" type="number" min="1" value="1" oninput="updatePreview()"></div></div>
 <div class="row no-print"><button class="btn" onclick="saveDoc(false)">সংরক্ষণ করুন</button>
 <button class="btn btn2" onclick="saveDoc(true)">★ প্রিয় করে রাখুন</button>
@@ -149,7 +149,7 @@ const cert=currentTool[0].includes('সনদপত্র'),plain=currentTool[0]
 const needsStudent=false;
 const needsExam=['রুটিন','আসন বিন্যাস','প্রশ্নপত্র','MCQ','OMR','মার্কশিট','ফলাফল'].some(x=>currentTool[0].includes(x));
 $('studentRow').style.display=needsStudent?'flex':'none';$('rollRow').style.display=needsStudent?'flex':'none';
-$('addressRow').style.display='block';$('examRow').style.display=needsExam?'flex':'none';$('omrRow').style.display=currentTool[0]==='OMR শিট'?'block':'none';$('certRow').style.display=['সনদপত্র','প্রশংসাপত্র','প্রত্যয়নপত্র'].includes(currentTool[0])?'block':'none';$('fileRow').style.display=plain?'none':'block';$('addQ').style.display=(currentTool[0].includes('প্রশ্নপত্র')||currentTool[0].includes('MCQ'))?'inline-block':'none';
+$('addressRow').style.display='block';$('examRow').style.display=needsExam?'flex':'none';$('omrRow').style.display=currentTool[0]==='OMR শিট'?'block':'none';$('certRow').style.display=['সনদপত্র','প্রশংসাপত্র','প্রত্যয়নপত্র'].includes(currentTool[0])?'block':'none';$('fileRow').style.display=plain?'none':'block';$('pageSize').value=['সনদপত্র','প্রশংসাপত্র','প্রত্যয়নপত্র'].includes(currentTool[0])?'A4 landscape':'A4';$('addQ').style.display=(currentTool[0].includes('প্রশ্নপত্র')||currentTool[0].includes('MCQ'))?'inline-block':'none';
 if(!$('docDate').value)$('docDate').value=new Date().toISOString().slice(0,10);updatePreview();showPage('editor')}
 function tableFromLines(lines){if(!lines.length)return'';
 return '<table>'+lines.map((l,i)=>'<tr>'+l.split('|').map(c=>`<${i?'td':'th'}>${esc(c.trim())}</${i?'td':'th'}>`).join('')+'</tr>').join('')+'</table>'}
