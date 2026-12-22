@@ -70,7 +70,7 @@ textarea{min-height:190px;font-size:18px;font-weight:700}.btn{background:#0b7a43
 <h3 class="no-print">কাগজের প্রিভিউ</h3><div id="preview" class="preview"></div>
 </section>
 
-<section id="print" class="page"><h2>🖨 Print</h2><div class="card" id="printList"></div></section>
+<section id="print" class="page"><h2>🖨 Print</h2><div id="docViewer"></div><div class="card" id="printList"></div></section>
 
 <section id="settings" class="page">
 <div class="card"><h2 id="profileName">প্রোফাইল</h2><p id="profileGmail" class="muted"></p>
@@ -177,13 +177,14 @@ return `<div dir="${currentDir}"><h1 style="text-align:center;font-size:34px;mar
 <br><br><div style="display:flex;justify-content:space-between"><span>সিল</span><span>স্বাক্ষর</span></div></div>`}
 function addQuestion(){$('content').value+=($('content').value?'\n':'');$('content').focus();updatePreview()}
 function updatePreview(){const n=Math.max(1,parseInt($('pageCount').value)||1);$('preview').innerHTML=previewHtml()+Array.from({length:n-1},(_,i)=>`<div style="page-break-before:always;border-top:2px dashed #999;margin-top:24px;padding-top:12px" class="muted">পেজ ${i+2} · ${$('pageSize').value}</div>`).join('')}
-function saveDoc(fav){const d=docs();d.unshift({id:Date.now(),title:currentTool[0],lang:currentLang,pageSize:$('pageSize').value,pageCount:$('pageCount').value,html:$('preview').innerHTML,fav:!!fav,date:new Date().toISOString()});setDocs(d);alert('সংরক্ষণ হয়েছে')}
+function saveDoc(fav){const d=docs();d.unshift({id:Date.now(),title:currentTool[0],lang:currentLang,pageSize:$('pageSize').value,pageCount:$('pageCount').value,html:$('preview').innerHTML,fav:!!fav,date:new Date().toISOString()});setDocs(d);alert('সংরক্ষণ হয়েছে');showPage('menu')}
 function printHtml(html){$('printPreview').innerHTML=html;window.print()}
 function printCurrent(){const st=document.createElement('style');st.textContent='@page{size:'+$('pageSize').value+'}';document.head.appendChild(st);printHtml($('preview').innerHTML)}
+function viewDoc(id){const d=docs().find(x=>x.id===id);if(!d)return;$('docViewer').innerHTML='<div class="card"><h3>'+esc(d.title)+'</h3><p class="muted">'+new Date(d.date).toLocaleString('bn-BD')+' · '+esc(d.lang)+'</p><div class="preview">'+(d.html||esc(d.text||''))+'</div><p><button class="btn btn2" onclick="printDoc('+d.id+')">Print / PDF</button> <button class="btn btn2" onclick="document.getElementById(\'docViewer\').innerHTML=\'\'">বন্ধ করুন</button></p></div>';showPage('print');window.scrollTo(0,0)}
 function printDoc(id){const d=docs().find(x=>x.id===id);if(d)printHtml(d.html||esc(d.text||''))}
 function deleteDoc(id){if(confirm('এই কাগজ মুছে ফেলবেন?'))setDocs(docs().filter(d=>d.id!==id))}
 function docHtml(list){return list.length?list.map(d=>`<div class="doc"><b>${esc(d.title)}</b><br><span class="muted">${new Date(d.date).toLocaleString('bn-BD')} · ${esc(d.lang)}</span><br>
-<button class="btn btn2" onclick="printDoc(${d.id})">Print / PDF</button><button class="btn btnDanger" onclick="deleteDoc(${d.id})">মুছুন</button></div>`).join(''):'<span class="muted">কোনো কাগজ নেই</span>'}
+<button class="btn" onclick="viewDoc(${d.id})">খুলে দেখুন</button><button class="btn btn2" onclick="printDoc(${d.id})">Print / PDF</button><button class="btn btnDanger" onclick="deleteDoc(${d.id})">মুছুন</button></div>`).join(''):'<span class="muted">কোনো কাগজ নেই</span>'}
 function renderDocs(){const d=docs(),today=new Date().toDateString();
 if($('statDocs'))$('statDocs').textContent=d.length;if($('statToday'))$('statToday').textContent=d.filter(x=>new Date(x.date).toDateString()===today).length;if($('statFav'))$('statFav').textContent=d.filter(x=>x.fav).length;
 if($('todayDocs'))$('todayDocs').innerHTML=docHtml(d.filter(x=>new Date(x.date).toDateString()===today));
