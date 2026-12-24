@@ -228,6 +228,7 @@ loadProfile();
 function fillCert(){if(!currentTool)return;let t=(typeof certTemplates!=='undefined'&&certTemplates[currentTool[0]])||'';if(!t)return;const v=['certName','certFather','certVillage','certPost','certUpazila','certDistrict','certDivision'].map(id=>$(id).value||'____________________');let i=0;t=t.replace(/_{5,}/g,m=>i<v.length?v[i++]:m);$('content').value=t;updatePreview()}
 </script>
 <button id="installAppBtn" style="display:block;position:fixed;right:14px;bottom:150px;z-index:9999;background:#0b6b3a;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-size:17px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.3)">⬇ অ্যাপ ইনস্টল করুন</button>
+<a href="download.html" style="display:block;text-align:center;margin:12px;color:#0b6b3a;font-weight:700;font-size:17px">⬇ APK ডাউনলোড করে ইনস্টল করুন</a>
 <script>
 (function(){let p=null;const b=document.getElementById('installAppBtn');
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
