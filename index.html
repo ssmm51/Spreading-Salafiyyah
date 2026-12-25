@@ -46,7 +46,7 @@ textarea{min-height:190px;font-size:18px;font-weight:700}.btn{background:#0b7a43
 <div class="hero"><div class="arabic">السلام عليكم ورحمة الله</div><h2 id="welcome">স্বাগতম</h2><a class="bigInstall" id="menuUpdateBtn" style="display:none" data-i18n="updateApp" href="https://ssmm51.github.io/Spreading-Salafiyyah/download.html">⬇ অ্যাপ আপডেট করুন</a><p class="muted" id="ssVersionNow" style="text-align:center;font-weight:700">সংস্করণ 1.1</p>
 
 </div>
-<div class="card" style="text-align:center"><div id="clockNow" style="font-size:38px;font-weight:800;text-align:center"></div><h3 style="text-align:center;font-size:24px">ক্যালেন্ডার</h3><p id="calEn" style="text-align:center;font-size:20px;font-weight:700"></p><p id="calBn" style="text-align:center;font-size:20px;font-weight:700"></p><p id="calHijri" style="text-align:center;font-size:20px;font-weight:700"></p><p id="ayyamBeez" style="text-align:center;font-size:15px;font-weight:700;color:#0b7a43;margin:6px 0 2px"></p></div>
+<div class="card" style="text-align:center"><div id="clockNow" style="font-size:38px;font-weight:800;text-align:center"></div><h3 style="text-align:center;font-size:24px">ক্যালেন্ডার</h3><p id="calEn" style="text-align:center;font-size:20px;font-weight:700"></p><p id="calBn" style="text-align:center;font-size:20px;font-weight:700"></p><p id="calHijri" style="text-align:center;font-size:20px;font-weight:700"></p><p id="ayyamBeez" style="white-space:pre-line;text-align:center;font-size:15px;font-weight:700;color:#0b7a43;margin:6px 0 2px"></p></div>
 </section>
 
 <section id="new" class="page"><h2>+ New</h2>
@@ -580,14 +580,16 @@ const months={bn:['জানুয়ারি','ফেব্রুয়ার�
 en:['January','February','March','April','May','June','July','August','September','October','November','December'],
 ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']}[lang]||[];
 const addD=(dt,n)=>new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+n);
-const t0=new Date(today.getFullYear(),today.getMonth(),today.getDate());const h=ssHijri(t0);let start=null;
+const sunsetMin=(()=>{const rad=Math.PI/180,lat=23.81*rad,lon=90.41;const startY=Date.UTC(today.getFullYear(),0,0);const doy=Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-startY)/864e5);const gamma=2*Math.PI/365*(doy-1);const eqtime=229.18*(0.000075+0.001868*Math.cos(gamma)-0.032077*Math.sin(gamma)-0.014615*Math.cos(2*gamma)-0.040849*Math.sin(2*gamma));const decl=0.006918-0.399912*Math.cos(gamma)+0.070257*Math.sin(gamma)-0.006758*Math.cos(2*gamma)+0.000907*Math.sin(2*gamma)-0.002697*Math.cos(3*gamma)+0.00148*Math.sin(3*gamma);const cosHa=(Math.cos(90.833*rad)/(Math.cos(lat)*Math.cos(decl)))-Math.tan(lat)*Math.tan(decl);const ha=Math.acos(Math.max(-1,Math.min(1,cosHa)))/rad;return 720-4*(lon-ha)-eqtime+360})();
+let t0=new Date(today.getFullYear(),today.getMonth(),today.getDate());if(today.getHours()*60+today.getMinutes()>=sunsetMin)t0=addD(t0,1);const h=ssHijri(t0);let start=null;
 if(h.d<=15)start=addD(t0,13-h.d);
 else for(let i=1;i<=45;i++){const dt=addD(t0,i);if(ssHijri(dt).d===13){start=dt;break}}
 if(!start)return'';
 const dates=[0,1,2].map(i=>addD(start,i));const parts=[];let curMonth=-1,curYear=-1;
 dates.forEach(dt=>{if(dt.getMonth()!==curMonth||dt.getFullYear()!==curYear){curMonth=dt.getMonth();curYear=dt.getFullYear();parts.push({days:[dt.getDate()],month:curMonth,year:curYear})}else parts[parts.length-1].days.push(dt.getDate())});
 const dateStr=parts.map(p=>p.days.map(dig).join(', ')+' '+months[p.month]+(p.year!==t0.getFullYear()?' '+dig(p.year):'')).join(', ');
-return lang==='en'?'Upcoming '+dateStr+' Ayyam-e-Beez fasts':lang==='ar'?'القادم '+dateStr+' صيام أيام البيض':'আগামী '+dateStr+' আইয়ামে বীজের রোজা'}
+const nextMonth=h.d>15;
+return dateStr+'\n'+(lang==='en'?(nextMonth?'Ayyam-e-Beez fasts next month':'Ayyam-e-Beez fasts'):lang==='ar'?(nextMonth?'صيام أيام البيض في الشهر القادم':'صيام أيام البيض'):(nextMonth?'আগামী মাসে আইয়ামে বীজের রোজা':'আইয়ামে বীজের রোজা'))}
 function ssAyyam(){const el=document.getElementById('ayyamBeez');if(!el)return;el.textContent=ssAyyamLine(new Date(),ssLang())}
 const _ssSetUiLang2=window.setUiLang;window.setUiLang=function(v){_ssSetUiLang2(v);ssAyyam()};
 
@@ -597,7 +599,7 @@ const dig=n=>v==='en'?String(n):String(n).replace(/\d/g,d=>(v==='ar'?'٠١٢٣٤
 document.getElementById('calHijri').textContent=dig(h.d)+' '+(names[v]||names.bn)[h.m-1]+' '+dig(h.y)+(v==='en'?' Hijri':v==='ar'?' هجري':' হিজরি')};
 setCal(ssLang());
 ssAyyam();
-let _ssDay=new Date().toDateString();setInterval(()=>{const d=new Date().toDateString();if(d!==_ssDay){_ssDay=d;setCal(ssLang());ssAyyam()}},30000);
+let _ssDay=new Date().toDateString();setInterval(()=>{const d=new Date().toDateString();if(d!==_ssDay){_ssDay=d;setCal(ssLang())}ssAyyam()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){const d=new Date().toDateString();if(d!==_ssDay){_ssDay=d;setCal(ssLang())}ssAyyam()}});
 </script>
 </body></html>
