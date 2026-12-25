@@ -46,7 +46,7 @@ textarea{min-height:190px;font-size:18px;font-weight:700}.btn{background:#0b7a43
 <div class="hero"><div class="arabic">السلام عليكم ورحمة الله</div><h2 id="welcome">স্বাগতম</h2><a class="bigInstall" data-i18n="installApp" href="https://ssmm51.github.io/Spreading-Salafiyyah/download.html">⬇ অ্যাপ ইনস্টল করুন</a><p class="muted" id="ssVersionNow" style="text-align:center;font-weight:700">সংস্করণ 1.1</p>
 
 </div>
-<div class="card" style="text-align:center"><div id="clockNow" style="font-size:38px;font-weight:800;text-align:center"></div><h3 style="text-align:center;font-size:24px">ক্যালেন্ডার</h3><p id="calEn" style="text-align:center;font-size:20px;font-weight:700"></p><p id="calBn" style="text-align:center;font-size:20px;font-weight:700"></p><p id="calHijri" style="text-align:center;font-size:20px;font-weight:700"></p></div>
+<div class="card" style="text-align:center"><div id="clockNow" style="font-size:38px;font-weight:800;text-align:center"></div><h3 style="text-align:center;font-size:24px">ক্যালেন্ডার</h3><p id="calEn" style="text-align:center;font-size:20px;font-weight:700"></p><p id="calBn" style="text-align:center;font-size:20px;font-weight:700"></p><p id="calHijri" style="text-align:center;font-size:20px;font-weight:700"></p><p id="ayyamBeez" style="text-align:center;font-size:15px;font-weight:700;color:#0b7a43;margin:6px 0 2px"></p></div>
 </section>
 
 <section id="new" class="page"><h2>+ New</h2>
@@ -77,7 +77,7 @@ textarea{min-height:190px;font-size:18px;font-weight:700}.btn{background:#0b7a43
 <div id="fileRow"><label>ছবি / লোগো / সিল / স্বাক্ষর / PDF</label><input type="file" accept="image/*,.pdf"></div>
 <div id="mcqRow" style="display:none"><label data-i18n="mcqCountLabel">কয়টা MCQ প্রশ্ন বানাবেন?</label><select id="mcqCount" onchange="ssMcqSetup(+this.value)"><option value="20">২০টা</option><option value="30">৩০টা</option><option value="50">৫০টা</option><option value="100">১০০টা</option></select><div id="mcqSlots"></div><button class="btn" data-i18n="mcqAdd" onclick="addMcq()">＋ প্রশ্ন যোগ করুন</button></div><label id="extraLabel">বিস্তারিত লেখা</label><textarea id="content" oninput="updatePreview()"></textarea>
 <p class="muted" id="extraHint"></p><button class="btn btn2 no-print" id="addQ" onclick="addQuestion()">＋ প্রশ্ন যোগ করুন</button>
-<div class="row"><div style="flex:1"><label>পেজের সাইজ</label><select id="pageSize" onchange="updatePreview()"><option>A4</option><option value="12in 3.88in">সনদপত্রের সাইজ ছবির মাপে</option><option>A5</option><option>A3</option><option>A2</option><option>A1</option><option>Letter</option><option>Legal</option></select></div>
+<div class="row"><div style="flex:1"><label>পেজের সাইজ</label><select id="pageSize" onchange="updatePreview()"><option>A4</option><option>A5</option><option>A3</option><option>A2</option><option>A1</option><option>Letter</option><option>Legal</option></select></div>
 <div style="flex:1"><label>কয় পেজ নিবেন</label><input id="pageCount" type="number" min="1" value="1" oninput="updatePreview()"></div></div>
 <div class="row no-print"><button class="btn" onclick="saveDoc(false)">সংরক্ষণ করুন</button>
 
@@ -197,9 +197,7 @@ textarea{min-height:190px;font-size:18px;font-weight:700}.btn{background:#0b7a43
 <script>
 const tools=[
 ['রাইটিং','🌐','সাদা পেজে সাধারণ লেখা লিখুন'],
-['প্রশ্নপত্র','?','',[['প্রশ্নপত্র','?','প্রশ্নের মূল লাইন বড় হবে; নিচের ছোট লাইনগুলো - দিয়ে শুরু করুন'],['MCQ প্রশ্নপত্র','◍','প্রশ্ন ও অপশন লিখুন'],['OMR শিট','◎','উপরে ২০, ৫০ বা ১০০ সিলেক্ট করুন'],['পরীক্ষার রুটিন','▦','প্রতিটা লাইনে: তারিখ | বিষয় | সময়'],['শীট','▩','প্রতিটা লাইনে: কক্ষ | রোল | আসন']]],
-['মার্কশিট','▥','',[['মার্কশিট','▥','প্রতিটা লাইনে: বিষয় | পূর্ণমান | প্রাপ্ত নম্বর'],['ফলাফল শিট, মেধা তালিকাসহ','★','প্রতিটা লাইনে: মেধা | রোল | নাম | মোট']]],
-['সনদপত্র','✦','',[['প্রশংসাপত্র','✦','প্রশংসার লেখা লিখুন'],['সনদপত্র','♛','মূল লেখা লিখুন'],['প্রত্যয়নপত্র','✎','প্রত্যয়নের লেখা লিখুন']]]];
+['প্রশ্নপত্র','?','',[['প্রশ্নপত্র','?','প্রশ্নের মূল লাইন বড় হবে; নিচের ছোট লাইনগুলো - দিয়ে শুরু করুন'],['MCQ প্রশ্নপত্র','◍','প্রশ্ন ও অপশন লিখুন'],['OMR শিট','◎','উপরে ২০, ৫০ বা ১০০ সিলেক্ট করুন'],['পরীক্ষার রুটিন','▦','প্রতিটা লাইনে: তারিখ | বিষয় | সময়'],['শীট','▩','প্রতিটা লাইনে: কক্ষ | রোল | আসন']]]];
 const colors=['#0b7a43','#1565c0','#6a1b9a','#ef6c00','#00838f','#ad1457','#4527a0','#2e7d32','#c62828','#00695c'];
 let currentTool=null,currentLang='বাংলা',currentDir='ltr';
 const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -527,7 +525,7 @@ function ssSaveGalleryCurrent(){if(!ssGate('workBlocked'))return;updatePreview()
 function ssSaveGalleryDoc(id){if(!ssGate('workBlocked'))return;const d=docs().find(x=>x.id===id);if(!d)return;
 const wrap=document.createElement('div');wrap.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff';wrap.innerHTML=d.html||'';document.body.appendChild(wrap);
 return ssElementToGallery(wrap.querySelector('.paper')||wrap).finally(()=>wrap.remove())}
-window.docHtml=function(list){return list.length?list.map(d=>`<div class="doc"><b>${esc(d.title)}</b><br><span class="muted">${new Date(d.date).toLocaleString('bn-BD')} · ${esc(d.lang)}</span><br>
+window.docHtml=function(list){list=list.filter(d=>!['মার্কশিট','ফলাফল শিট, মেধা তালিকাসহ','সনদপত্র','প্রশংসাপত্র','প্রত্যয়নপত্র'].includes(d.title));return list.length?list.map(d=>`<div class="doc"><b>${esc(d.title)}</b><br><span class="muted">${new Date(d.date).toLocaleString('bn-BD')} · ${esc(d.lang)}</span><br>
 <button class="btn" onclick="viewDoc(${d.id})">খুলে দেখুন</button><button class="btn btn2" onclick="printDoc(${d.id})">Print / PDF</button><button class="btn btn2" onclick="ssSaveGalleryDoc(${d.id})">${T('gallerySave')}</button><button class="btn btnDanger" onclick="deleteDoc(${d.id})">মুছুন</button></div>`).join(''):'<span class="muted">কোনো কাগজ নেই</span>'};
 ssApplyLang();renderDocs();
 </script>
@@ -565,5 +563,36 @@ const old=$('content').value;$('content').value=old.split('\n').filter(l=>!/^-\s
 const out=_ssPreviewHtml();$('content').value=old;return out}
 return _ssPreviewHtml()};
 ssApplyLang();
+</script>
+<script>
+/* ===== item 18: Ayyam-e-Beez line under calendar ===== */
+function ssHijri(date){try{const p={};new Intl.DateTimeFormat('en-u-ca-islamic',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(date).forEach(x=>{if(x.type==='day'||x.type==='month'||x.type==='year')p[x.type]=+x.value});if(p.day)return{d:p.day,m:p.month,y:p.year}}catch(e){}
+const jd=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/864e5)+2440588;
+let l=jd-1948440+10632;const n=Math.floor((l-1)/10631);l=l-10631*n+354;
+const j=(Math.floor((10985-l)/5316))*(Math.floor((50*l)/17719))+(Math.floor(l/5670))*(Math.floor((43*l)/15238));
+l=l-(Math.floor((30-j)/15))*(Math.floor((17719*j)/50))-(Math.floor(j/16))*(Math.floor((15238*j)/43))+29;
+const m=Math.floor((24*l)/709);return{d:l-Math.floor((709*m)/24),m:m,y:30*n+j-30}}
+function ssAyyam(){const el=document.getElementById('ayyamBeez');if(!el)return;const lang=ssLang();
+const dig=n=>lang==='en'?String(n):String(n).replace(/\d/g,d=>(lang==='ar'?'٠١٢٣٤٥٦٧٨٩':'০১২৩৪৫৬৭৮৯')[d]);
+const months={bn:['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'],
+en:['January','February','March','April','May','June','July','August','September','October','November','December'],
+ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']}[lang]||[];
+const today=new Date();today.setHours(0,0,0,0);const h=ssHijri(today);
+if(h.d>=13&&h.d<=15){el.textContent=lang==='en'?'Today is an Ayyam-e-Beez fast day':lang==='ar'?'اليوم صيام أيام البيض':'আজ আইয়ামে বীজের রোজা';return}
+const dates=[];for(let i=1;i<=45&&dates.length<3;i++){const dt=new Date(today.getTime()+i*864e5);const hh=ssHijri(dt);
+if(hh.d===13&&dates.length===0)dates.push(dt);else if(dates.length&&hh.d===13+dates.length)dates.push(dt);else if(dates.length)break}
+if(dates.length<3){el.textContent='';return}
+const parts=[];let curMonth=-1,curYear=-1;
+dates.forEach(dt=>{if(dt.getMonth()!==curMonth||dt.getFullYear()!==curYear){curMonth=dt.getMonth();curYear=dt.getFullYear();parts.push({days:[dt.getDate()],month:curMonth,year:curYear})}else parts[parts.length-1].days.push(dt.getDate())});
+const dateStr=parts.map(p=>p.days.map(dig).join(', ')+' '+months[p.month]+(p.year!==today.getFullYear()?' '+dig(p.year):'')).join(', ');
+el.textContent=(lang==='en'?'Upcoming Ayyam-e-Beez fasts: ':lang==='ar'?'صيام أيام البيض القادم: ':'আগামী আইয়ামে বীজের রোজা: ')+dateStr}
+const _ssSetUiLang2=window.setUiLang;window.setUiLang=function(v){_ssSetUiLang2(v);ssAyyam()};
+
+const _ssSetCal=window.setCal;window.setCal=function(v){_ssSetCal(v);const h=ssHijri(new Date());
+const names={bn:['মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি','রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ'],en:['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhirah','Rajab','Shaban','Ramadan','Shawwal','Dhul-Qadah','Dhul-Hijjah'],ar:['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة']};
+const dig=n=>v==='en'?String(n):String(n).replace(/\d/g,d=>(v==='ar'?'٠١٢٣٤٥٦٧٨٩':'০১২৩৪৫৬৭৮৯')[d]);
+document.getElementById('calHijri').textContent=dig(h.d)+' '+(names[v]||names.bn)[h.m-1]+' '+dig(h.y)+(v==='en'?' Hijri':v==='ar'?' هجري':' হিজরি')};
+setCal(ssLang());
+ssAyyam();
 </script>
 </body></html>
